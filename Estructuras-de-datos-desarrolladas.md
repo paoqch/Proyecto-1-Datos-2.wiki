@@ -1,1 +1,3 @@
-.
+### Facade
+
+El patrón Facade tiene la característica de ocultar la complejidad de interactuar con un conjunto de subsistemas proporcionando una interface de alto nivel, la cual se encarga de realizar la comunicación con todos los subsistemas necesarios, lo cual permitió realizar la conexión entre el servidor y el cliente para realizar las funciones asignadas para el manejo de los datos recibidos y enviados entre ambos.
