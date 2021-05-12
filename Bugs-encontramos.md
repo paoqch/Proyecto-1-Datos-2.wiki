@@ -9,3 +9,7 @@ Con el tema de los sockets, puede que el socket de cliente no cierre o inicie co
 Operaciones:
 
 Al realizar las operaciones entre floats y doubles puede haber pérdida de datos, esto por un error de pasar el string a double o float. Esto se debe un problema de la biblioteca de Qt, al cual fue empleada para realizar la interfaz.
+
+Ram View:
+
+Al resetear la ram view, se borran los datos pero no las filas, además desaparecen los labels, de "dirección, valor, etiqueta y referencias".
