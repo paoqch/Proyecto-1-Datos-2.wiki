@@ -23,19 +23,44 @@ Por medio de esta función se realiza la separación del código en líneas indi
     }
 
 
-### **Add**
+### **Generar Struct**
 
-Función encargada de agregar los datos ingresados por el usuario a la memoria como un nodo el cual tiene asignando el valor y nombre dado al dato, asi mismo hace el control del Garbage Collector para verificar cuando esta vacio y cuando una se debe remover un dato contenido en el vector.
+Método encargado de generar struct para poder reservarlo en memoria.
 
-    void AddData(T data, string name) {
-        if(garbage.empty()){
-            Node<T> *temp = new(mem+size) Node<T>(data,name);
-            size++;
-        } else{
-            Node<T> *temp = new(mem+garbage.back()) Node<T>(data,name);
-            garbage.pop_back();
+    string line;
+    vector<string> aux;
+    json obj;
+
+    for (int i = 1; i < datas.size(); i++) {
+
+        for (int j = 0; j < linesStruct.size(); j++) {
+
+            string lineAux = EliminarEspacios(linesStruct[j]);
+
+            SplitString(lineAux,'#',aux);
+
+            obj["type"] = aux[0];
+            obj["name"] = datas[i]+aux[1];
+            obj["value"] = aux[3];
+
+            cliente->StartClient(obj.dump(4));
+
+            sleep(0.5);
+
+            obj.clear();
+
+            aux.clear();
+
         }
+
+        aux.clear();
     }
+
+    obj["type"] = "values";
+    obj["name"] = "notValue";
+    obj["value"] = "notValue";
+
+    return obj.dump(4);
 
 ### **Operaciones**
 
@@ -51,6 +76,62 @@ Algortimo que realiza la resolución de operaciones basado en la ubicación de c
                return "error";
            }
 
-### **Manejo de Json**
+### **Garbage collector**
 
-El uso de Json permite el manejo de los datos ingresados por el usuario para enviar estos hacia el servidor, y mediante el cual se la utilización para funciones como la muestra de los valores por medio de la interfaz con el uso de la RAM Live View, siendo esta una forma organizada del manejo de la información a intercambiar.
+Métodos para generar el garbage collector, que elimine los datos y reacomode la memoria.
+
+void MemoryBlock::RefactorCollector() {
+    iCollector = size-1;
+    size-=garbage.size();
+    for (int i = 0; i < garbage.size(); i++) {
+        if(RefactorCollectorAux()){
+            if(NotVerificar()){
+                mem[garbage.at(i)] = mem[iCollector];
+                iCollector--;
+            }
+        }
+    }
+    garbage.clear();
+    notGarbage.clear();
+}
+/// Retorna el valor la memoria a cambiar
+bool MemoryBlock::RefactorCollectorAux() {
+    for (int i = garbage.size()-1; i != -1; i--) {
+
+        if(Verificar()) {
+            return true;
+        } else{
+            iCollector--;
+        }
+    }
+    return false;
+}
+/// Verifica si esta marcado
+bool MemoryBlock::Verificar() {
+    int validar = 0;
+    for (int j = garbage.size()-1; j != -1 ; j--) {
+        if(garbage.at(j) == iCollector){
+            validar++;
+        }
+    }
+    if(validar==0){
+        return true;
+    }else{
+        return false;
+    }
+}
+/// Verifica si esta en los no marcados
+bool MemoryBlock::NotVerificar() {
+    int validar = 0;
+    for (int i = 0;i < notGarbage.size();i++){
+        if (notGarbage.at(i) == iCollector){
+            validar++;
+        }
+    }
+
+    if(validar != 0){
+        return true;
+    } else{
+        return false;
+    }
+}
