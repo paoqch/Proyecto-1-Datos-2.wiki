@@ -80,6 +80,8 @@ Algortimo que realiza la resolución de operaciones basado en la ubicación de c
 
 Métodos para generar el garbage collector, que elimine los datos y reacomode la memoria.
 
+```
+
 void MemoryBlock::RefactorCollector() {
     iCollector = size-1;
     size-=garbage.size();
@@ -135,3 +137,5 @@ bool MemoryBlock::NotVerificar() {
         return false;
     }
 }
+
+```
