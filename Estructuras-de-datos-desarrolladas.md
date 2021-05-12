@@ -10,8 +10,12 @@ El patrón Facade tiene la característica de ocultar la complejidad de interact
 ***
 
 
-El tipo de variable vector es una secuencia de objetos del mismo tipo almacenados consecutivamente en memoria que permite almacenar varios valores bajo una sola variable y realizar operaciones complejas con esta, esta estructura se utlizó para el manejo de los datos de dirección de memoria, valor, etiqueta y conteo de las referencias que se obtienen de las variables definidas por el usuario en el editor de C!.
+El tipo de variable vector es una secuencia de objetos del mismo tipo almacenados consecutivamente en memoria que permite almacenar varios valores bajo una sola variable y realizar operaciones complejas con esta, esta estructura se utlizó para el manejo de los datos de dirección de memoria, valor, etiqueta y conteo de las referencias que se obtienen de las variables definidas por el usuario en el editor de C!.}
 
+### **Node**
+***
+
+Tenemos un objeto node el cual almacena los datos de las variables que el usuario desee almacenar, conteniendo el dato, el nombre y la cantidad de referencias que se estén haciendo durante la ejecucción.
 
 ### **Condicionales**
 ***
